@@ -91,4 +91,4 @@ def validate_verification_code(code: str, code_hashed: str) -> bool:
     return hmac.compare_digest(code, code_hashed)
 
 def send_verification_code(email: str, code: str) -> None:
-    print(f"[VERIFY-CODE] {email}: {code}")
+    print(f"[VERIFY-CODE] {email}: {code}", flush=True)
