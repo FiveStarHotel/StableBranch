@@ -1,6 +1,7 @@
 from datetime import datetime
+from typing import Any
 
-from sqlalchemy import ForeignKey, String
+from sqlalchemy import JSON, ForeignKey, String, Text
 from sqlalchemy.orm import Mapped, mapped_column
 
 from backend.app.database.base import Base
@@ -28,3 +29,41 @@ class RefreshToken(Base):
     created_at: Mapped[datetime]
     expires_at: Mapped[datetime]
     revoked_at: Mapped[datetime | None] = mapped_column(default=None)
+
+
+class Project(Base):
+    __tablename__ = "projects"
+
+    id: Mapped[int] = mapped_column(primary_key=True, autoincrement=True)
+    title: Mapped[str] = mapped_column(String(128), nullable=False)
+    description: Mapped[str] = mapped_column(Text(5000), default=None)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"))
+
+
+class Event(Base):
+    __tablename__ = "events"
+
+    id: Mapped[int] = mapped_column(primary_key=True, autoincrement=True)
+    title: Mapped[str] = mapped_column(String(128), nullable=True)
+    content_text: Mapped[str] = mapped_column(Text(10_000), default=None)
+    previous_event_id: Mapped[int] = mapped_column(ForeignKey("events.id"))
+    project_id: Mapped[int] = mapped_column(ForeignKey("projects.id"))
+
+
+class Entity(Base):
+    __tablename__ = "entities"
+
+    id: Mapped[int] = mapped_column(primary_key=True, autoincrement=True)
+    name: Mapped[str] = mapped_column(String(128), nullable=False)
+    initial_description: Mapped[str] = mapped_column(Text(7000), default=None)
+    initial_traits: Mapped[dict[str, Any]] = mapped_column(JSON, default=None)
+    project_id: Mapped[int] = mapped_column(ForeignKey("projects.id"))
+
+
+class EntityEvent(Base):
+    __tablename__ = "entities_events"
+
+    entity_id: Mapped[int] = mapped_column(ForeignKey("entities.id"), primary_key=True)
+    event_id: Mapped[int] = mapped_column(ForeignKey("events.id"), primary_key=True)
+    entity_content_text: Mapped[str] = mapped_column(Text(7000), nullable=False)
+    entity_traits: Mapped[dict[str, Any]] = mapped_column(JSON, default=None)
