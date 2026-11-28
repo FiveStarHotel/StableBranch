@@ -1,8 +1,7 @@
-from docs.conf import project
-from typing import Any
 from datetime import datetime
+from typing import Any
 
-from sqlalchemy import ForeignKey, String, Text, JSON
+from sqlalchemy import JSON, ForeignKey, String, Text
 from sqlalchemy.orm import Mapped, mapped_column
 
 from backend.app.database.base import Base
