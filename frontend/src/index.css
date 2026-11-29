@@ -9,3 +9,109 @@
 .mantine-Input-input[data-error] {
   color: var(--mantine-color-text);
 }
+
+.mantine-Input-input[data-error]::placeholder {
+  color: var(--mantine-color-placeholder);
+}
+
+.sb-nav-link {
+  text-decoration: none;
+  transition: color var(--sb-transition);
+}
+
+.sb-nav-link:hover {
+  color: var(--mantine-color-text);
+}
+
+.sb-nav-link:focus-visible {
+  outline: 2px solid var(--mantine-color-accent-6);
+  outline-offset: 2px;
+}
+
+.sb-new-project-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: 100%;
+  min-height: var(--sb-project-tile-height);
+  height: 100%;
+  border: 1px dashed var(--mantine-color-default-border);
+  border-radius: var(--mantine-radius-lg);
+  color: var(--mantine-color-dimmed);
+  transition:
+    background-color var(--sb-transition),
+    border-color var(--sb-transition),
+    color var(--sb-transition),
+    transform var(--sb-transition);
+}
+
+.sb-new-project-tile:hover {
+  background-color: var(--sb-bg-sunken);
+  color: var(--mantine-color-text);
+}
+
+.sb-new-project-tile:active {
+  transform: scale(0.98);
+}
+
+.sb-new-project-tile:focus-visible {
+  outline: 2px solid var(--mantine-color-accent-6);
+  outline-offset: 2px;
+}
+
+.sb-project-card {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-height: var(--sb-project-tile-height);
+  height: 100%;
+  transition:
+    box-shadow var(--sb-transition),
+    border-color var(--sb-transition);
+}
+
+.sb-project-card:hover {
+  box-shadow: var(--mantine-shadow-md);
+}
+
+.sb-project-card:has(.sb-project-card-link:focus-visible) {
+  outline: 2px solid var(--mantine-color-accent-6);
+  outline-offset: 2px;
+}
+
+/* Растягиваем ссылку заголовка на всю карточку, чтобы не вкладывать кнопку меню в <a> */
+.sb-project-card-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.sb-project-card-link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.sb-project-card-link:focus-visible {
+  outline: none;
+}
+
+.sb-project-card-menu-trigger {
+  position: relative;
+  z-index: 2;
+}
+
+.sb-project-card-menu-trigger:hover {
+  background-color: var(--sb-bg-sunken);
+}
+
+.mantine-Menu-item[data-hovered] {
+  background-color: var(--sb-bg-sunken);
+}
+
+.mantine-Menu-item[data-hovered][style*='red'] {
+  background-color: var(--mantine-color-red-0);
+}

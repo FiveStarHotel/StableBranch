@@ -1,10 +1,14 @@
-from datetime import datetime
+from datetime import UTC, datetime
 from typing import Any
 
 from sqlalchemy import JSON, ForeignKey, String, Text
 from sqlalchemy.orm import Mapped, mapped_column
 
 from backend.app.database.base import Base
+
+
+def _utcnow() -> datetime:
+    return datetime.now(UTC)
 
 
 class User(Base):
@@ -36,8 +40,10 @@ class Project(Base):
 
     id: Mapped[int] = mapped_column(primary_key=True, autoincrement=True)
     title: Mapped[str] = mapped_column(String(128), nullable=False)
-    description: Mapped[str] = mapped_column(Text(5000), default=None)
-    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"))
+    description: Mapped[str] = mapped_column(Text(5000), default="")
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"))
+    created_at: Mapped[datetime] = mapped_column(default=_utcnow)
+    updated_at: Mapped[datetime] = mapped_column(default=_utcnow, onupdate=_utcnow)
 
 
 class Event(Base):
@@ -47,7 +53,7 @@ class Event(Base):
     title: Mapped[str] = mapped_column(String(128), nullable=True)
     content_text: Mapped[str] = mapped_column(Text(10_000), default=None)
     previous_event_id: Mapped[int] = mapped_column(ForeignKey("events.id"))
-    project_id: Mapped[int] = mapped_column(ForeignKey("projects.id"))
+    project_id: Mapped[int] = mapped_column(ForeignKey("projects.id", ondelete="CASCADE"))
 
 
 class Entity(Base):
@@ -57,7 +63,7 @@ class Entity(Base):
     name: Mapped[str] = mapped_column(String(128), nullable=False)
     initial_description: Mapped[str] = mapped_column(Text(7000), default=None)
     initial_traits: Mapped[dict[str, Any]] = mapped_column(JSON, default=None)
-    project_id: Mapped[int] = mapped_column(ForeignKey("projects.id"))
+    project_id: Mapped[int] = mapped_column(ForeignKey("projects.id", ondelete="CASCADE"))
 
 
 class EntityEvent(Base):

@@ -5,12 +5,17 @@ from fastapi import Depends, HTTPException, status
 from fastapi.security import OAuth2PasswordBearer
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from backend.app.core.exceptions import InactiveUserError, InvalidAccessToken
+from backend.app.core.exceptions import (
+    InactiveUserError,
+    InvalidAccessToken,
+    ProjectNotFoundError,
+)
 from backend.app.core.security import validate_access_token
 from backend.app.database.base import SessionLocal
-from backend.app.database.models import User, Entity
-from backend.app.repository import user as repository_user
+from backend.app.database.models import Entity, Project, User
 from backend.app.repository import entities as repository_entities
+from backend.app.repository import projects as repository_projects
+from backend.app.repository import user as repository_user
 
 
 async def get_session():
@@ -57,3 +62,18 @@ async def get_owned_entity(
 
 
 OwnedEntityDep = Annotated[Entity, Depends(get_owned_entity)]
+
+
+async def get_owned_project(
+    project_id: int,
+    current_user: CurrentUserDep,
+    session: SessionDep,
+) -> Project:
+    project = await repository_projects.get_project_by_id(session, project_id)
+    if project is None or project.user_id != current_user.id:
+        raise ProjectNotFoundError()
+
+    return project
+
+
+OwnedProjectDep = Annotated[Project, Depends(get_owned_project)]

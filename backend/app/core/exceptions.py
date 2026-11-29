@@ -48,3 +48,8 @@ class InactiveUserError(AppError):
 class InvalidAccessToken(AppError):
     status_code = status.HTTP_401_UNAUTHORIZED
     detail = "Invalid access token!"
+
+
+class ProjectNotFoundError(AppError):
+    status_code = status.HTTP_404_NOT_FOUND
+    detail = "Project not found!"

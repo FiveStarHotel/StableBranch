@@ -1,9 +1,7 @@
 import {
-  Avatar,
   Button,
   Container,
   Group,
-  Image,
   Modal,
   Paper,
   PasswordInput,
@@ -23,8 +21,8 @@ import { Link, useNavigate } from 'react-router'
 import { changePassword, confirmEmailChange, deleteAccount, logout, requestEmailChange, updateUsername, useMe } from '../api/auth'
 import { ApiError, commonErrorMessage } from '../api/client'
 import { clearTokens } from '../auth/tokens'
+import { AppHeader } from '../components/AppHeader'
 import { FormAlert } from '../components/FormAlert'
-import logo from '../assets/logo.svg'
 
 function accountErrorMessage(error: unknown) {
   if (error instanceof ApiError && error.status === 400) return 'Код неверный или срок его действия истёк'
@@ -120,18 +118,7 @@ export function ProfilePage() {
 
   return (
     <Stack gap={0} mih="100vh">
-      <Group
-        h="var(--sb-header-height)"
-        px="lg"
-        justify="space-between"
-        style={{ flexShrink: 0, borderBottom: '1px solid var(--sb-border-subtle)' }}
-      >
-        <Image src={logo} alt="StableBranch" h={32} w="auto" />
-        <Group gap="sm">
-          <Avatar size="sm" color="accent">{user?.username.slice(0, 1).toUpperCase()}</Avatar>
-          <Text size="sm">{user?.username}</Text>
-        </Group>
-      </Group>
+      <AppHeader />
 
       <Container size="xl" py="xl" w="100%">
         <Stack gap="xl">
