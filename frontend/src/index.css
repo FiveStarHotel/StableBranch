@@ -23,6 +23,11 @@
   color: var(--mantine-color-text);
 }
 
+.sb-nav-link:focus-visible {
+  outline: 2px solid var(--mantine-color-accent-6);
+  outline-offset: 2px;
+}
+
 .sb-new-project-tile {
   display: flex;
   flex-direction: column;

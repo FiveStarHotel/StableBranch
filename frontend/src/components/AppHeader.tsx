@@ -7,8 +7,7 @@ import logo from '../assets/logo.svg'
 export function AppHeader() {
   const { data: user } = useMe()
   const { pathname } = useLocation()
-  const isProfile = pathname === '/profile'
-  const isProjects = pathname === '/projects' || pathname.startsWith('/projects/')
+  const isProjectsList = pathname === '/projects'
   const initial = user?.username.slice(0, 1).toUpperCase() ?? ''
 
   return (
@@ -20,7 +19,7 @@ export function AppHeader() {
       align="center"
       style={{ flexShrink: 0, borderBottom: '1px solid var(--sb-border-subtle)' }}
     >
-      <Link to="/projects" style={{ display: 'inline-flex', alignItems: 'center' }}>
+      <Link to="/projects" className="sb-nav-link" style={{ display: 'inline-flex', alignItems: 'center' }}>
         <Image src={logo} alt="StableBranch" h={32} w="auto" />
       </Link>
       <Box flex={1} />
@@ -28,7 +27,7 @@ export function AppHeader() {
         component={Link}
         to="/projects"
         size="md"
-        c={isProjects ? 'var(--mantine-color-text)' : 'dimmed'}
+        c={isProjectsList ? 'var(--mantine-color-text)' : 'dimmed'}
         className="sb-nav-link"
       >
         Мои проекты
@@ -40,7 +39,7 @@ export function AppHeader() {
           display: 'inline-flex',
           alignItems: 'center',
           gap: 'var(--mantine-spacing-xs)',
-          color: isProfile ? 'var(--mantine-color-text)' : 'var(--mantine-color-dimmed)',
+          color: isProjectsList ? 'var(--mantine-color-dimmed)' : 'var(--mantine-color-text)',
         }}
       >
         <Avatar
