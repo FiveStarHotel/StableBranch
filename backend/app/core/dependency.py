@@ -1,15 +1,16 @@
 from typing import Annotated
 
 import jwt
-from fastapi import Depends
+from fastapi import Depends, HTTPException, status
 from fastapi.security import OAuth2PasswordBearer
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from backend.app.core.exceptions import InactiveUserError, InvalidAccessToken
 from backend.app.core.security import validate_access_token
 from backend.app.database.base import SessionLocal
-from backend.app.database.models import User
+from backend.app.database.models import User, Entity
 from backend.app.repository import user as repository_user
+from backend.app.repository import entities as repository_entities
 
 
 async def get_session():
@@ -38,3 +39,21 @@ async def get_current_user(token: Annotated[str, Depends(oauth2_scheme)], sessio
     return user
 
 CurrentUserDep = Annotated[User, Depends(get_current_user)]
+
+async def get_owned_entity(
+    entity_id: int,
+    current_user: CurrentUserDep,
+    session: SessionDep,
+) -> Entity:
+    entity = await repository_entities.get_entity_by_id(session, entity_id)
+    if entity is None:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "Entity not found")
+
+    owner_id = await repository_projects.get_project_owner_id(session, entity.project_id)
+    if owner_id != current_user.id:
+        raise HTTPException(status.HTTP_403_FORBIDDEN, "Access denied")
+
+    return entity
+
+
+OwnedEntityDep = Annotated[Entity, Depends(get_owned_entity)]
