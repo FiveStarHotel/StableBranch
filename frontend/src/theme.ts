@@ -1,4 +1,16 @@
-import { Button, createTheme, Input, InputWrapper, Paper, PasswordInput, PinInput, type CSSVariablesResolver } from '@mantine/core'
+import {
+  Button,
+  createTheme,
+  Input,
+  InputWrapper,
+  Menu,
+  Modal,
+  Paper,
+  PasswordInput,
+  PinInput,
+  Textarea,
+  type CSSVariablesResolver,
+} from '@mantine/core'
 
 // Токены из docs/design.md. Hex-значения живут только здесь.
 const tokens = {
@@ -43,7 +55,11 @@ export const theme = createTheme({
   spacing: { xs: '8px', sm: '12px', md: '16px', lg: '24px', xl: '32px' },
   radius: { xs: '4px', sm: '6px', md: '8px', lg: '12px', xl: '16px' },
   defaultRadius: 'md',
-  shadows: { md: '0 8px 24px rgba(41, 38, 36, 0.06)' },
+  shadows: {
+    md: '0 8px 24px rgba(41, 38, 36, 0.06)',
+    lg: '0 8px 24px rgba(41, 38, 36, 0.1)',
+    xl: '0 16px 48px rgba(41, 38, 36, 0.12)',
+  },
 
   components: {
     Button: Button.extend({
@@ -66,8 +82,64 @@ export const theme = createTheme({
     PasswordInput: PasswordInput.extend({
       defaultProps: { visibilityToggleButtonProps: { 'aria-label': 'Показать пароль' } },
     }),
+    Menu: Menu.extend({
+      defaultProps: { shadow: 'lg' },
+      styles: {
+        dropdown: {
+          padding: '4px',
+          borderRadius: 'var(--sb-radius-menu)',
+          borderColor: 'var(--mantine-color-default-border)',
+        },
+        divider: {
+          borderColor: 'var(--sb-border-subtle)',
+          margin: '2px 0',
+        },
+        item: {
+          borderRadius: 'var(--mantine-radius-sm)',
+          fontSize: 'var(--mantine-font-size-md)',
+          padding: '4px 8px',
+        },
+        itemSection: {
+          marginInlineEnd: '8px',
+        },
+      },
+    }),
+    Modal: Modal.extend({
+      defaultProps: {
+        radius: 'xl',
+        shadow: 'xl',
+        overlayProps: { color: tokens.textPrimary, backgroundOpacity: 0.32 },
+      },
+      styles: {
+        content: {
+          backgroundColor: 'var(--mantine-color-white)',
+        },
+        header: {
+          backgroundColor: 'var(--mantine-color-white)',
+          padding: '20px 16px 20px 24px',
+          borderBottom: '1px solid var(--sb-border-subtle)',
+        },
+        title: {
+          fontSize: 'var(--mantine-font-size-xl)',
+          fontWeight: 500,
+          lineHeight: 'var(--mantine-line-height-xl)',
+        },
+        body: {
+          padding: 'var(--mantine-spacing-lg)',
+        },
+      },
+    }),
     // Фон приложения - bg/app, а карточки и панели - bg/surface
     Paper: Paper.extend({ defaultProps: { bg: 'white' } }),
+    Textarea: Textarea.extend({
+      styles: {
+        input: {
+          fontSize: 'var(--mantine-font-size-md)',
+          paddingTop: 'var(--mantine-spacing-xs)',
+          paddingBottom: 'var(--mantine-spacing-xs)',
+        },
+      },
+    }),
     PinInput: PinInput.extend({
       defaultProps: { placeholder: '' },
       styles: {
@@ -86,8 +158,18 @@ export const cssVariablesResolver: CSSVariablesResolver = () => ({
     '--sb-bg-sunken': tokens.bgSunken,
     '--sb-border-subtle': tokens.borderSubtle,
     '--sb-canvas-dot': tokens.canvasDot,
+    '--sb-text-muted': tokens.textMuted,
     '--sb-header-height': '56px',
+    '--sb-toolbar-height': '52px',
     '--sb-auth-card-width': '400px',
+    '--sb-dialog-width': '480px',
+    '--sb-projects-max-width': '1200px',
+    '--sb-projects-pad-y': '40px',
+    '--sb-project-preview-height': '148px',
+    '--sb-project-tile-height': '282px',
+    '--sb-menu-width': '200px',
+    '--sb-radius-menu': '10px',
+    '--sb-transition': '150ms cubic-bezier(0.22, 1, 0.36, 1)',
   },
   light: {
     '--mantine-color-body': tokens.bgApp,

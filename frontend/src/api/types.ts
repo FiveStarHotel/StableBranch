@@ -22,3 +22,21 @@ export type UserCreate = {
 export type ValidationErrorBody = {
   detail: { loc: (string | number)[]; msg: string; type: string }[]
 }
+
+export type Project = {
+  id: number
+  title: string
+  description: string
+  created_at: string
+  updated_at: string
+}
+
+export type ProjectCreate = {
+  title: string
+  description?: string
+}
+
+export type ProjectUpdate = {
+  title?: string
+  description?: string
+}

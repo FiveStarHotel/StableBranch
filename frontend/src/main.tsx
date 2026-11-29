@@ -9,6 +9,7 @@ import { createBrowserRouter, Navigate } from 'react-router'
 import { RouterProvider } from 'react-router/dom'
 
 import { GuestOnly, RequireAuth } from './auth/guards'
+import { EditorPage } from './pages/Editor'
 import { LoginPage } from './pages/Login'
 import { ProfilePage } from './pages/Profile'
 import { ProjectsPage } from './pages/Projects'
@@ -33,6 +34,7 @@ const router = createBrowserRouter([
     Component: RequireAuth,
     children: [
       { path: '/projects', Component: ProjectsPage },
+      { path: '/projects/:id', Component: EditorPage },
       { path: '/profile', Component: ProfilePage },
     ],
   },
