@@ -115,3 +115,74 @@
 .mantine-Menu-item[data-hovered][style*='red'] {
   background-color: var(--mantine-color-red-0);
 }
+
+/* Текст истории в шрифте Literata (описания сущностей и текст событий) */
+.sb-story-text,
+.sb-story-textarea textarea {
+  font-family: 'Literata', Georgia, serif;
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+.sb-story-markdown p {
+  margin: 0 0 8px;
+}
+
+.sb-story-markdown p:last-child {
+  margin-bottom: 0;
+}
+
+/* Стилизация полотна React Flow под тему проекта */
+.sb-flow-wrapper .react-flow {
+  background-color: var(--sb-bg-canvas);
+}
+
+.sb-flow-wrapper .react-flow__handle {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background-color: var(--mantine-color-white);
+  border: 1.5px solid #a8a196;
+  transition: border-color var(--sb-transition), transform var(--sb-transition);
+}
+
+.sb-flow-wrapper .react-flow__handle:hover {
+  border-color: var(--mantine-color-accent-6);
+  transform: scale(1.2);
+}
+
+.sb-flow-wrapper .react-flow__node.selected .react-flow__handle {
+  border-color: var(--mantine-color-accent-6);
+}
+
+.sb-flow-wrapper .react-flow__minimap {
+  background-color: var(--mantine-color-white);
+  border: 1px solid var(--mantine-color-default-border);
+  border-radius: var(--mantine-radius-md);
+  overflow: hidden;
+  box-shadow: var(--mantine-shadow-md);
+}
+
+.sb-sidebar-entity-item {
+  width: 100%;
+  border-radius: var(--mantine-radius-md);
+  padding: 6px 8px;
+  transition: background-color var(--sb-transition);
+}
+
+.sb-sidebar-entity-item:hover {
+  background-color: var(--sb-bg-sunken);
+}
+
+.sb-sidebar-entity-item[data-active='true'] {
+  background-color: var(--sb-bg-sunken);
+}
+
+.sb-trait-pill {
+  display: inline-block;
+  padding: 1px 6px;
+  border-radius: var(--mantine-radius-xs);
+  background-color: var(--mantine-color-accent-0);
+  color: var(--mantine-color-accent-7);
+  font-weight: 500;
+}
