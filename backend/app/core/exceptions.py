@@ -53,3 +53,33 @@ class InvalidAccessToken(AppError):
 class ProjectNotFoundError(AppError):
     status_code = status.HTTP_404_NOT_FOUND
     detail = "Project not found!"
+
+
+class EventNotFoundError(AppError):
+    status_code = status.HTTP_404_NOT_FOUND
+    detail = "Event not found!"
+
+
+class EntityNotFoundError(AppError):
+    status_code = status.HTTP_404_NOT_FOUND
+    detail = "Entity not found!"
+
+
+class EntityEventNotFoundError(AppError):
+    status_code = status.HTTP_404_NOT_FOUND
+    detail = "Entity is not attached to this event!"
+
+
+class EntityAlreadyInEventError(AppError):
+    status_code = status.HTTP_409_CONFLICT
+    detail = "Entity is already attached to this event!"
+
+
+class EventCycleError(AppError):
+    status_code = status.HTTP_409_CONFLICT
+    detail = "Cycle detected in event graph!"
+
+
+class CrossProjectRelationError(AppError):
+    status_code = status.HTTP_400_BAD_REQUEST
+    detail = "Related resource must belong to the same project!"

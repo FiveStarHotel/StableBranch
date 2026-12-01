@@ -2,8 +2,12 @@ from fastapi import HTTPException, status
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm.attributes import flag_modified
 
+from backend.app.core.exceptions import CrossProjectRelationError, EventNotFoundError
 from backend.app.database.models import Entity
 from backend.app.repository import entities as repository_entities
+from backend.app.repository import entity_events as repository_entity_events
+from backend.app.repository import events as repository_events
+from backend.app.repository import projects as repository_projects
 from backend.app.schemas.entity import (
     EntityRead,
     EntityUpdate,
@@ -14,6 +18,8 @@ from backend.app.schemas.entity import (
     TraitUpdate,
     TraitValueUpdate,
 )
+from backend.app.schemas.event import EntityTimelineRead
+from backend.app.service.story_state import compute_entity_timeline
 
 
 def _to_read(entity: Entity) -> EntityRead:
@@ -56,6 +62,13 @@ async def update_entity(
 ) -> EntityRead:
     data = payload.model_dump(exclude_unset=True)
 
+    if "project_id" in data:
+        if data["project_id"] is None or data["project_id"] != entity.project_id:
+            raise HTTPException(
+                status.HTTP_400_BAD_REQUEST,
+                "Cannot change entity project_id",
+            )
+
     await repository_entities.update_entity_fields(session, entity, **data)
     if "initial_traits" in data:
         flag_modified(entity, "initial_traits")
@@ -63,6 +76,37 @@ async def update_entity(
     await session.commit()
     await session.refresh(entity)
     return _to_read(entity)
+
+
+async def get_entity_timeline(
+    entity: Entity,
+    session: AsyncSession,
+    event_id: int | None = None,
+    current_user_id: int | None = None,
+) -> EntityTimelineRead:
+    if event_id is not None:
+        event = await repository_events.get_event_by_id(session, event_id)
+        if event is None:
+            raise EventNotFoundError()
+        if event.project_id != entity.project_id:
+            if current_user_id is not None:
+                owner_id = await repository_projects.get_project_owner_id(
+                    session, event.project_id
+                )
+                if owner_id != current_user_id:
+                    raise EventNotFoundError()
+            raise CrossProjectRelationError(
+                "Event and entity must belong to the same project!"
+            )
+
+    events = await repository_events.list_events_by_project(session, entity.project_id)
+    entity_events = await repository_entity_events.list_by_entity(session, entity.id)
+    return compute_entity_timeline(
+        entity=entity,
+        events=events,
+        entity_events=entity_events,
+        selected_event_id=event_id,
+    )
 
 
 async def delete_entity(entity: Entity, session: AsyncSession) -> None:

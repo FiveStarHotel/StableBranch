@@ -6,14 +6,16 @@ from fastapi.security import OAuth2PasswordBearer
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from backend.app.core.exceptions import (
+    EventNotFoundError,
     InactiveUserError,
     InvalidAccessToken,
     ProjectNotFoundError,
 )
 from backend.app.core.security import validate_access_token
 from backend.app.database.base import SessionLocal
-from backend.app.database.models import Entity, Project, User
+from backend.app.database.models import Entity, Event, Project, User
 from backend.app.repository import entities as repository_entities
+from backend.app.repository import events as repository_events
 from backend.app.repository import projects as repository_projects
 from backend.app.repository import user as repository_user
 
@@ -77,3 +79,22 @@ async def get_owned_project(
 
 
 OwnedProjectDep = Annotated[Project, Depends(get_owned_project)]
+
+
+async def get_owned_event(
+    event_id: int,
+    current_user: CurrentUserDep,
+    session: SessionDep,
+) -> Event:
+    event = await repository_events.get_event_by_id(session, event_id)
+    if event is None:
+        raise EventNotFoundError()
+
+    owner_id = await repository_projects.get_project_owner_id(session, event.project_id)
+    if owner_id != current_user.id:
+        raise EventNotFoundError()
+
+    return event
+
+
+OwnedEventDep = Annotated[Event, Depends(get_owned_event)]

@@ -3,7 +3,6 @@ from datetime import UTC, datetime, timedelta
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from backend.app.api.v1.auth import RefreshRequest
 from backend.app.core.config import settings
 from backend.app.core.exceptions import (
     CredentialsError,
@@ -31,7 +30,7 @@ from backend.app.core.security import (
 from backend.app.database.models import User
 from backend.app.repository import refresh_token as repository_refresh_token
 from backend.app.repository import user as repository_users
-from backend.app.schemas.token import Token
+from backend.app.schemas.token import RefreshRequest, Token
 from backend.app.schemas.user import (
     EmailChange,
     EmailChangeConfirm,
