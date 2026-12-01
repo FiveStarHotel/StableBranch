@@ -1,15 +1,29 @@
 from fastapi import APIRouter, status
 
 from backend.app.core.dependency import (
-    CurrentUserDep, OwnedEntityDep, SessionDep,
+    CurrentUserDep,
+    OwnedEntityDep,
+    SessionDep,
+    get_owned_project,
 )
 from backend.app.schemas.entity import (
     EntityCreate, EntityRead, EntityUpdate, TraitCreate,
     TraitKeyUpdate, TraitListRead, TraitRead, TraitUpdate, TraitValueUpdate,
 )
+from backend.app.schemas.event import EntityTimelineRead
 from backend.app.service import entities as service_entities
 
 router = APIRouter(prefix="/entities")
+
+
+@router.get("", response_model=list[EntityRead])
+async def list_entities(
+    project_id: int,
+    current_user: CurrentUserDep,
+    session: SessionDep,
+):
+    project = await get_owned_project(project_id, current_user, session)
+    return await service_entities.list_entities(session, project.id)
 
 
 @router.post("", response_model=EntityRead, status_code=status.HTTP_201_CREATED)
@@ -18,12 +32,25 @@ async def create_entity(
     current_user: CurrentUserDep,
     session: SessionDep,
 ):
+    await get_owned_project(payload.project_id, current_user, session)
     return await service_entities.create_entity(session, **payload.model_dump())
 
 
 @router.get("/{entity_id}", response_model=EntityRead)
 async def get_entity(entity: OwnedEntityDep):
     return await service_entities.get_entity(entity)
+
+
+@router.get("/{entity_id}/timeline", response_model=EntityTimelineRead)
+async def get_entity_timeline(
+    entity: OwnedEntityDep,
+    current_user: CurrentUserDep,
+    session: SessionDep,
+    event_id: int | None = None,
+):
+    return await service_entities.get_entity_timeline(
+        entity, session, event_id=event_id, current_user_id=current_user.id
+    )
 
 
 @router.patch("/{entity_id}", response_model=EntityRead)

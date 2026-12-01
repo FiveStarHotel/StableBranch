@@ -1,7 +1,11 @@
 from fastapi import APIRouter, status
 
 from backend.app.core.dependency import CurrentUserDep, OwnedProjectDep, SessionDep
+from backend.app.schemas.entity import EntityRead
+from backend.app.schemas.event import EventRead
 from backend.app.schemas.project import ProjectCreate, ProjectRead, ProjectUpdate
+from backend.app.service import entities as service_entities
+from backend.app.service import events as service_events
 from backend.app.service import projects as service_projects
 
 router = APIRouter(prefix="/projects")
@@ -38,3 +42,13 @@ async def update_project(
 @router.delete("/{project_id}", status_code=status.HTTP_204_NO_CONTENT)
 async def delete_project(project: OwnedProjectDep, session: SessionDep):
     await service_projects.delete_project(project, session)
+
+
+@router.get("/{project_id}/entities", response_model=list[EntityRead])
+async def list_project_entities(project: OwnedProjectDep, session: SessionDep):
+    return await service_entities.list_entities(session, project.id)
+
+
+@router.get("/{project_id}/events", response_model=list[EventRead])
+async def list_project_events(project: OwnedProjectDep, session: SessionDep):
+    return await service_events.list_events(session, project.id)
