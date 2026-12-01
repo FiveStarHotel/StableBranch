@@ -90,10 +90,10 @@ export function computeAutoLayout(events: StoryEvent[]): Record<number, NodePos>
     }
   }
 
-  const X_STEP = 280
-  const Y_STEP = 176
-  const START_X = 48
-  const START_Y = 48
+  const X_STEP = 340
+  const Y_STEP = 230
+  const START_X = 64
+  const START_Y = 64
 
   let nextLeafY = START_Y
   const visited = new Set<number>()

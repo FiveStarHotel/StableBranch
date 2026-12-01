@@ -1,3 +1,7 @@
+:root {
+  color-scheme: light;
+}
+
 /* Полотно с сеткой точек, как в макетах экранов входа */
 .dotted-canvas {
   background-color: var(--sb-bg-canvas);
@@ -134,6 +138,12 @@
 
 /* Стилизация полотна React Flow под тему проекта */
 .sb-flow-wrapper .react-flow {
+  --xy-background-color: var(--sb-bg-canvas);
+  --xy-background-color-default: var(--sb-bg-canvas);
+  background-color: var(--sb-bg-canvas);
+}
+
+.sb-flow-wrapper .react-flow__background {
   background-color: var(--sb-bg-canvas);
 }
 

@@ -220,6 +220,7 @@ function StoryCanvasInner({
   return (
     <Box flex={1} h="100%" className="sb-flow-wrapper" pos="relative">
       <ReactFlow
+        className="light"
         nodes={nodes}
         edges={edges}
         nodeTypes={nodeTypes}
@@ -236,7 +237,13 @@ function StoryCanvasInner({
         maxZoom={2}
         proOptions={{ hideAttribution: true }}
       >
-        <Background variant={BackgroundVariant.Dots} gap={24} size={1.5} color="#D3CEC5" />
+        <Background
+          variant={BackgroundVariant.Dots}
+          gap={24}
+          size={1.5}
+          color="#D3CEC5"
+          bgColor="#F2F0EB"
+        />
 
         <Panel position="bottom-left">
           <ZoomControls onAutoLayout={handleAutoLayout} />
